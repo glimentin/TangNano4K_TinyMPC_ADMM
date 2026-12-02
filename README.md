@@ -7,6 +7,7 @@
   5) двойственные   → g += x−v,  y += u−z
   6) если max|x−v| < tol → стоп, иначе на шаг 1
 <img width="1128" height="397" alt="image" src="https://github.com/user-attachments/assets/9723792a-5a77-436c-9758-1191a9bb5882" />
+
     for (int i = 0; i < solver->settings->max_iter; i++)
     {
         // Update linear control cost terms using reference trajectory, duals, and slack variables
