@@ -76,3 +76,12 @@
 TinyCashe
 <img width="1079" height="746" alt="image" src="https://github.com/user-attachments/assets/b66c67be-8e71-48f2-90f3-38c4c5104748" />
 <img width="1079" height="763" alt="image" src="https://github.com/user-attachments/assets/a8d69931-648d-4c14-b441-cf4e70012b7b" />
+меняется ли она ВНУТРИ итерации ADMM?
+  НЕТ  → ROM / RAM-загрузка при старте   (K, P, C1, C2, A, B, Q, R, f, bounds, xref, uref)
+  ДА   → RAM или регистры                (x, u, v, z, g, y, q, r, p, d, z_prev, v_prev)
+
+  // Вариант A: RAM (когда доступ последовательный, как у тебя)
+soc_system_RAM x_ram (...);           // nx*N слов, адрес считается вручную
+
+// Вариант B: unpacked-массив (когда нужен параллельный доступ, напр. K в MAC)
+logic signed [15:0] K [4][12];        // nu × nx, читается целиком за такт
