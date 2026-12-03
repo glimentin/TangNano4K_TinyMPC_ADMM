@@ -45,3 +45,5 @@ COST_UPDATE Обновление стоимости - после PRIMAL_UPDATE
         update_dual(solver);
 
         solver->work->iter += 1;
+<img width="1123" height="818" alt="image" src="https://github.com/user-attachments/assets/b3d07081-294e-4497-aef7-03308f711837" />
+
