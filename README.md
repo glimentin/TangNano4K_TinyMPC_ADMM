@@ -22,9 +22,25 @@ soc_system_RAM x_ram (...);           // nx*N слов, адрес считае�
 // Вариант B: unpacked-массив (когда нужен параллельный доступ, напр. K в MAC)
 logic signed [15:0] K [4][12];        // nu × nx, читается целиком за такт
 
+<img width="1130" height="528" alt="image" src="https://github.com/user-attachments/assets/51170677-edf6-4aed-abcd-f46843b017ed" />
 
 State INIT - Сброс статуса и счётчиков, начальная установка вспомогательных переменных.
 primal_update_done становется истинным только после Обновление стоимости  рикарти+ Обратный проход+Прямой проход
 
 В будущем: Адаптация rho. В C++ она выполняется после обновления двойственных переменных и до проверки сходимости. В вашем автомате отдельной стадии для неё нет, а rho каждый такт устанавливается в фиксированное значение. Значит, в показанном варианте адаптивное rho не реализовано. Если оно нужно, можно добавить стадию между DUAL_UPDATE и CHECK_CONVERGENCE или включить её в другой блок с понятным сигналом завершения
 
+ // Update linear control cost terms using reference trajectory, duals, and slack variables
+        update_linear_cost(solver);
+
+        // Solve linear system with Riccati and roll out to get new trajectory
+        backward_pass_grad(solver);
+
+        forward_pass(solver);
+
+        // Project slack variables into feasible domain
+        update_slack(solver);
+
+        // Compute next iteration of dual variables
+        update_dual(solver);
+
+        solver->work->iter += 1;
